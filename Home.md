@@ -1,1 +1,1 @@
-Welcome to the falion wiki!
+[Running Falion](Running-Falion)
