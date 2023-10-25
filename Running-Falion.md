@@ -1,6 +1,325 @@
+### 🏃 Running The Program
+
 | Platform                         | Versions        |
 | :------------------------------- | :-------------- |
-| Windows                          | 7 and above     |
-| Linux                            | Anything really |
-| MacOS                            | 10.15 and above |
-| All Platforms                    | All the above   |
+| [Windows](#-windows)             | 7 and above     |
+| [Linux](#-linux)                 | Anything really |
+| [MacOS](#-macos)                 | 10.15 and above |
+| [All Platforms](#-all-platforms) | All the above   |
+
+---
+
+### 🪟 Windows
+
+- [Portable EXE](#portable-exe)
+- [Installer](#installer)
+
+#### Portable EXE
+
+1. Go to the [Releases Tab](https://github.com/Obscurely/falion/releases) and
+   download the _falion-windows.exe_ file (might have to click show all).
+1. Double click the exe you just downloaded and there you go the program works.
+1. Might wanna take a look at the [Usage Tab](#-usage) if you don't understand
+   something about it.
+1. Also you might wanna make a desktop shortcut and one to place in the
+   [start-menu](https://www.windowscentral.com/add-app-shortcuts-start-menu-manually-windows-10)
+
+#### Installer
+
+1. Go to the [Releases Tab](https://github.com/Obscurely/falion/releases) and
+   download the _falion-windows-installer.exe_ file (might have to click show
+   all).
+1. Double click the installer and go through it as you would with any other
+   installer.
+1. If you look now in the start menu (or on the desktop if you ticked create
+   desktop shortcut) you are gonna see a shortcut for falion, just run it like
+   any other program.
+1. Might wanna take a look at the [Usage Tab](#-usage) if you don't understand
+   something about it.
+
+---
+
+### 🐧 Linux
+
+- [Portable Bin](#portable-bin)
+- [AppImage](#appimage)
+- [AUR](#aur)
+- [Nix File](#nix-file)
+- [Deb File](#deb-file)
+
+**⚠️ Dependencies:** openssl, most likely already installed.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+#### Portable Bin
+
+1. Go to the [Releases Tab](https://github.com/Obscurely/falion/releases) and
+   download the _falion-linux_ file.
+1. Double click the bin you just downloaded and there you go the program works.
+1. Might wanna take a look at the [Usage Tab](#-usage) if you don't understand
+   something about it.
+1. Also you might wanna download _falion-linux.tar.gz_ file instead and extract
+   linux/desktop/falion.desktop to $HOME/.local/share/applications,
+   linux/desktop/icons to $HOME/.local/share/icons in order to have a start-menu
+   shortcut and falion to /usr/bin/.
+
+#### AppImage
+
+1. Go to the [Releases Tab](https://github.com/Obscurely/falion/releases) and
+   download the _falion-linux.AppImage_ file.
+1. Double click the AppImage you download and there you go the program just
+   works. You may want to install
+   [AppImageLauncher](https://github.com/TheAssassin/AppImageLauncher) if you
+   don't have it already, so when you start the AppImage you'll get a prompt
+   asking if you want to integrate and run it and if you do so it will appear
+   just as if you installed it.
+1. Might wanna take a look at the [Usage Tab](#-usage) if you don't understand
+   something about it.
+
+#### AUR
+
+The PKGs are:
+
+- falion (for stable)
+- falion-bin (for precompiled)
+- falion-git (to compile from the latest source code commit)
+
+a. if you have an AUR manager (like
+[paru](https://github.com/Morganamilo/paru/blob/master/README.md#installation)
+or [yay](https://github.com/Jguer/yay/blob/next/README.md#installation), which
+you should)
+
+1. Just like with any other AUR pkg choose your prefered type and you can run
+   the following command for example.
+
+   ```shell
+   paru -Sy falion
+   ```
+
+1. Search for falion in your app launcher and launch it.
+1. Might wanna take a look at the [Usage Tab](#-usage) if you don't understand
+   something about it.
+
+b. Manually cloning and building it from AUR
+
+1. First install the basic build dependencies, if you don't already have them:
+
+   ```shell
+   sudo pacman -Sy gcc base-devel --needed
+   ```
+
+1. Then clone the build script
+
+   ```shell
+   git clone https://aur.archlinux.org/falion.git # or falion-bin & falion-git
+   ```
+
+1. Cd into the new cloned repository and run the following to build the package
+
+   ```shell
+   makepkg
+   ```
+
+1. In order to install the package run the following (where \* is just an any
+   other characters place holder)
+
+   ```shell
+   sudo pacman -U falion-*.pkg.tar.zst
+   ```
+
+#### Nix File
+
+You are using NixOS, don't worry I got you bro.
+
+1. Go to the [Releases Tab](https://github.com/Obscurely/falion/releases) and
+   download the _falion-linux.nix_ file.
+1. If you use flakes then put it in your pkgs folder, and up-top add your tag
+   (like _my_). If you don't just add the code in your default.nix file and
+   install it this way.
+1. Might wanna take a look at the [Usage Tab](#-usage) if you don't understand
+   something about it.
+
+#### Deb File
+
+You should use the app image. This does not provide a desktop file, you'll have
+to run it from the command-line. It's here just as another means if needed. I
+will try to make a ppa eventually.
+
+1. Go to the [Releases Tab](https://github.com/Obscurely/falion/releases) and
+   download the _falion-linux.deb_ file.
+1. Open a terminal in the folder where your download is and run the following
+   command:
+
+   ```shell
+   sudo dpkg -i falion-linux.deb
+   ```
+
+1. Run _falion_ in the terminal and there it is, the app.
+1. Might wanna take a look at the [Usage Tab](#-usage) if you don't understand
+   something about it.
+1. Also you might wanna download _falion-linux.tar.gz_ file instead and extract
+   linux/desktop/falion.desktop to $HOME/.local/share/applications and
+   linux/desktop/icons to $HOME/.local/share/icons in order to have a start-menu
+   shortcut.
+
+---
+
+### 🍎 macOS
+
+- [Portable binary](#portable-binary)
+- [App Folder](#app-folder)
+- [DMG Installer](#dmg-installer)
+- [Homebrew](#homebrew)
+
+#### Portable binary
+
+1. Go to the [Releases Tab](https://github.com/Obscurely/falion/releases) and
+   download the _falion-macos_ file.
+1. Double click the bin you just downloaded and there you go the program works.
+1. Might wanna take a look at the [Usage Tab](#-usage) if you don't understand
+   something about it.
+1. Also you might wanna place it somewhere special and
+   [create a shortuct](https://www.lifewire.com/create-desktop-shortcuts-on-a-mac-5184827)
+
+#### App Folder
+
+Damn simillar to [portable binary](#portable-binary), only real difference is
+this has an icon.
+
+1. Go to the [Releases Tab](https://github.com/Obscurely/falion/releases) and
+   download the _falion-macos-app.tar.gz_ file.
+1. Use your archive manager or run in the terminal the following command:
+
+   ```shell
+   tar -xzf falion-macos-app.tar.gz
+   ```
+
+1. Double clikc the app folder you just downloaded and there you go the program
+   works.
+1. Might wanna take a look at the [Usage Tab](#-usage) if you don't understand
+   something about it.
+
+#### DMG Installer
+
+Works just like any other dmg installer you've used.
+
+1. Go to the [Releases Tab](https://github.com/Obscurely/falion/releases) and
+   download the _falion-macos-installer.dmg_ file.
+1. Double click to run the dmg.
+1. Drag the app folder over the _Applications_ folder.
+1. Done, you've just installed the app, should see it in launchpad now.
+1. Might wanna take a look at the [Usage Tab](#-usage) if you don't understand
+   something about it.
+
+#### Homebrew
+
+Note this method doesn't come with a desktop entry. You'll have to run the
+_falion_ command or just
+[create a shortcut yourself](https://siytek.com/macos-terminal-command-as-a-shortcut/#2.-Create-a-new-shortcut),
+it's really easy.
+
+1. You will need to have [homebrew](https://brew.sh) installed, if you don't
+   have it installed run the following command:
+
+   ```shell
+   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+   ```
+
+1. You'll need to add my tap repository, run the following command for that:
+
+   ```shell
+   brew tap Obscurely/tap
+   ```
+
+1. Install the pkg.
+
+   ```shell
+   brew install falion
+   ```
+
+1. Might wanna take a look at the [Usage Tab](#-usage) if you don't understand
+   something about it.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+---
+
+### 🚉 All Platforms
+
+This method will work across any Linux distribution, Windows 10/11 and macOS
+(Big Sur+ tested).
+
+1. Install rust, either using the official
+   [rustup installer](https://www.rust-lang.org/tools/install) or any pkg
+   manager you may use. (There is also a shell.nix file in the repository if you
+   use nix)
+1. Run the following command in your terminal of choice:
+
+   ```shell
+   cargo install falion
+   ```
+
+1. Make sure you have .cargo/bin in path, for linux and macOS you would need to
+   add the following line in your terminal RC file (e.g $HOME/.zshrc)
+
+   ```shell
+   export PATH=$HOME/.cargo/bin:$PATH # This is for Linux & macOS, look below for Windows.
+   ```
+
+   On windows it should work automatically (restart if just installed), if not
+   you can follow this [guide](https://www.computerhope.com/issues/ch000549.htm)
+   for how to add something to path. The cargo bin folder will be
+   Users\\{your-user}\\.cargo\\bin
+
+1. You may want to create a
+   [symlink](https://www.freecodecamp.org/news/symlink-tutorial-in-linux-how-to-create-and-remove-a-symbolic-link/)
+   on Linux & macOS or
+   [create a shortcut](https://support.microsoft.com/en-us/office/create-a-desktop-shortcut-for-an-office-program-or-file-9a8df64b-cd87-4700-95cc-4bc3e2a962da)
+   if you are on Windows to the bin file for easy access.
+
+1. In order to update run the install command again, and you can now follow
+   [usage](#-usage) for more information on how to use it.
+1. Also you might wanna create a shortcut and place it in the start-menu
+   acording to your platform.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+---
+
+### 🛠 Compilation
+
+This program only uses cross platform libraries. The following steps require
+that you have rust installed, check their official
+[installation page](https://www.rust-lang.org/tools/install) or use any pkg
+manager you may want. (There is also a shell.nix file in the repository if you
+use nix).
+
+1. Clone this repository on your PC, you can use "git clone", if you have git
+   installed, like this:
+
+   ```shell
+   git clone https://github.com/Obscurely/falion.git
+   ```
+
+   Otherwise in the right up side of the repository page you will see a download
+   button, download the repository as zip and extract it in a folder
+
+1. Open a new terminal/cmd window in the folder you extracted the repository in,
+   if you can't right click on the folder and open it there do:
+
+   ```shell
+   cd the/path
+   ```
+
+   and you will get there.
+
+1. From there run this compile command in the terminal:
+
+   ```shell
+   cargo build --release
+   ```
+
+   It will take a bit depending on your system because of executable speed
+   optimizations, but be patient.
+
+1. Done, navigate to target/release and grab only the "falion" file from there.
